@@ -212,13 +212,25 @@ class InMemoryTransport implements ServerTransportInterface, LoggerAwareInterfac
 
     private function checkAuthorization(): void
     {
-        $authHeader = !empty($_SERVER['HTTP_AUTHORIZATION']) ? $_SERVER['HTTP_AUTHORIZATION'] :
-                     (!empty($_SERVER['HTTP_X_MCP_API_KEY']) ? $_SERVER['HTTP_X_MCP_API_KEY'] :
-                     ($_REQUEST['token'] ?? null));
-
-        $apiKey = \Configuration::get('FEXA_AI_API_KEY');
-        if ($apiKey && ($authHeader === 'Bearer ' . $apiKey || $authHeader === $apiKey)) {
-            return;
+        // Same rule as the McpServer front controller (the gate in front of this transport): the key
+        // is accepted from a request header only — `Authorization: Bearer <key>` or `X-MCP-API-KEY`
+        // (Fexa AI sends both) — compared in constant time. Never from the URL (?token=): URLs end up
+        // in access logs and Referer headers.
+        $apiKey = (string) \Configuration::get('FEXA_AI_API_KEY');
+        if ('' !== $apiKey) {
+            $candidates = [];
+            $authHeader = (string) ($_SERVER['HTTP_AUTHORIZATION'] ?? '');
+            if (preg_match('/^Bearer\s+(\S+)$/i', $authHeader, $matches)) {
+                $candidates[] = $matches[1];
+            }
+            if (isset($_SERVER['HTTP_X_MCP_API_KEY'])) {
+                $candidates[] = (string) $_SERVER['HTTP_X_MCP_API_KEY'];
+            }
+            foreach ($candidates as $candidate) {
+                if ('' !== $candidate && hash_equals($apiKey, $candidate)) {
+                    return;
+                }
+            }
         }
 
         $this->logger->warning('Unauthorized access attempt');
