@@ -25,7 +25,7 @@
   (le singleton ambiant), l'usage standard PrestaShop ; il n'y a pas de point d'injection DI ici.
 - **Données structurées (JSON-LD)** injectées via `hookDisplayHeader`, en PHP, avec garde anti-breakout
   `</`→`<\/` (un template Smarty imposerait soit de casser le JSON via `escape`, soit un `nofilter`
-  signalé par le validateur — cf. note de soumission Marketplace).
+  signalé par le validateur).
 
 ## Checklist de validation (sur de vraies installs)
 

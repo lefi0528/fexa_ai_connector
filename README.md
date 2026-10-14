@@ -29,28 +29,35 @@ Connect your store in one click and let AI automatically improve your SEO, struc
 - All AI content is **HTML-sanitized** before saving — your theme stays safe.
 
 ### 🔌 Plug & Play and Secure
-- Simple upload-and-go installation, no complex configuration.
-- Uses **MCP (Model Context Protocol)** with API-Key authentication.
+- Upload the zip, click one button, confirm on Fexa AI: no key to copy, no code to retype.
+- Uses **MCP (Model Context Protocol)** with API-key authentication, sent in request headers only (never in a URL).
+- Keeps working while your shop is in **maintenance mode**: only requests carrying the module's valid API key get through, every visitor still sees the maintenance page.
 
 ## ✅ Compatibility
 
 - **PrestaShop 8.1+ and 9.x**
 - **PHP 8.1+**
+- PrestaShop 1.7 → 8.0, or any shop still on PHP < 8.1: use the **PrestaShop 1.7 edition** instead, available on [fexaai.com/connect](https://fexaai.com/connect). If this edition is uploaded on such a shop, the installation stops with a clear message and a link to the right edition — nothing is installed.
 
-## Installation
+## Installation and connection (about 3 minutes)
 
-1. Download the latest release `.zip` from the [Releases page](https://github.com/lefi0528/fexa_ai_connector/releases/latest).
-2. Go to your PrestaShop Admin Panel → **Modules → Module Manager**.
-3. Click **"Upload a module"** and select the zip file.
-4. Open the module's **Configure** page and click **"Connect to Fexa AI"** — a short verification code appears.
-5. On [Fexa AI](https://fexaai.com), enter that code and confirm: your store is connected in one click (your API key never travels through a URL).
+The module's back-office screens are in French; the button labels below are quoted as they appear.
 
-> **Prefer the manual method?** On the Configure page, click **"Copy the key"** and paste it into your Fexa AI dashboard instead.
+1. Download `fexa_ai_connector.zip` from [fexaai.com/connect](https://fexaai.com/connect) (or the [Releases page](https://github.com/lefi0528/fexa_ai_connector/releases/latest)).
+2. In your PrestaShop back office: **Modules → Module Manager → Upload a module**, select the zip, then open the module's **Configure** page.
+3. Click **« Connecter à Fexa AI »**.
+4. Click **« Ouvrir Fexa AI pour finaliser »**: Fexa AI opens in a new tab with the security code already in the link — there is nothing to retype. Sign in (or create your free account) and confirm. The link is valid for 15 minutes.
+5. Done. Back on the module page, a green banner **« Boutique connectée à Fexa AI — dernier échange il y a … »** appears once Fexa AI has exchanged with your shop, with a button to open your dashboard.
+
+If the connection cannot start, the module tells you why (DNS, firewall, SSL certificate, shop address not reachable from the Internet, too many attempts…) and what to do, with a **« Réessayer »** button. The failure is also written to *Advanced Parameters › Logs* (without any secret).
+
+> **Fallback only:** the folded *« Connexion manuelle (avancé) »* block shows the module's 64-character API key, to paste in Fexa AI if the one-click connection is not possible on your server.
 
 ## Requirements
 
 - PrestaShop >= 8.1
 - PHP >= 8.1
+- PHP cURL extension and outgoing HTTPS (port 443) to fexaai.com, for the one-click connection
 
 ## Links
 
