@@ -43,7 +43,7 @@ class Fexa_ai_connector extends Module
         $this->tab = 'seo';
         $this->need_instance = 0;
         $this->bootstrap = true;
-        $this->version = '3.8.1';
+        $this->version = '3.8.2';
         // PrestaShop Addons product key. Paste the key generated on your Addons product
         // page here before uploading the zip to the Marketplace; it drives back-office
         // update notifications for merchants who install from Addons.
@@ -88,8 +88,8 @@ class Fexa_ai_connector extends Module
         // here (wrong zip, or PrestaShop 8.1/8.2 still on PHP 7.x). PrestaShop shows the last entry
         // of $this->_errors to the merchant.
         if (PHP_VERSION_ID < 80100 || version_compare(_PS_VERSION_, '8.1.0', '<')) {
-            $this->_errors[] = $this->l('Cette édition demande PrestaShop 8.1+ et PHP 8.1+. Téléchargez l\'édition compatible : https://fexaai.com/connect')
-                . ' ' . sprintf($this->l('(Votre boutique : PrestaShop %s, PHP %s.)'), _PS_VERSION_, PHP_VERSION);
+            $this->_errors[] = $this->l('This edition requires PrestaShop 8.1+ and PHP 8.1+. Download the compatible edition: https://fexaai.com/connect')
+                . ' ' . sprintf($this->l('(Your store: PrestaShop %s, PHP %s.)'), _PS_VERSION_, PHP_VERSION);
 
             return false;
         }
@@ -143,7 +143,7 @@ class Fexa_ai_connector extends Module
         return (int) true;
     }
 
-    const FEXA_APP_BASE_URL = 'https://fexaai.com';
+    public const FEXA_APP_BASE_URL = 'https://fexaai.com';
 
     public function getContent()
     {
@@ -170,47 +170,47 @@ class Fexa_ai_connector extends Module
         $fexaConnectedLabel = $this->getConnectedLabel();
 
         $this->context->smarty->assign([
-            'fexa_intro' => $this->l('Optimisez automatiquement votre boutique pour le SEO ET la recherche vocale (Google Assistant, Alexa, Siri) grâce à l\'IA : descriptions, méta, balises ALT, données structurées et fichier /llms.txt prêts pour les moteurs de réponse.'),
-            'fexa_access' => $this->l('Accéder à Fexa AI'),
+            'fexa_intro' => $this->l('Automatically optimize your store for SEO AND voice search (Google Assistant, Alexa, Siri) with AI: descriptions, meta tags, ALT attributes, structured data and an /llms.txt file ready for answer engines.'),
+            'fexa_access' => $this->l('Go to Fexa AI'),
             'fexa_dashboard_url' => self::FEXA_APP_BASE_URL . '/dashboard',
             'fexa_connected' => ('' !== $fexaConnectedLabel),
             'fexa_connected_label' => $fexaConnectedLabel,
-            'fexa_dashboard_btn' => $this->l('Ouvrir mon tableau de bord'),
-            'fexa_feat_title' => $this->l('Ce que Fexa AI optimise pour vous'),
-            'fexa_f1t' => $this->l('Recherche vocale (AEO)'),
-            'fexa_f1d' => $this->l('Balisage Speakable + FAQ pour être lu à voix haute par les assistants vocaux.'),
-            'fexa_f2t' => $this->l('Données structurées'),
-            'fexa_f2d' => $this->l('JSON-LD Produit, FAQ et fil d\'Ariane injectés automatiquement (rich snippets Google).'),
-            'fexa_f3t' => $this->l('SEO automatisé par IA'),
-            'fexa_f3d' => $this->l('Titres, méta-descriptions, descriptions et balises ALT réécrits et optimisés.'),
-            'fexa_f4t' => $this->l('Moteurs de réponse IA'),
-            'fexa_f4d' => $this->l('Contenu prêt pour ChatGPT, Google SGE et les réponses générées par IA.'),
-            'fexa_f5t' => $this->l('Fichier /llms.txt (nouveau)'),
-            'fexa_f5d' => $this->l('Une carte de votre boutique lisible par les IA, générée depuis votre catalogue et servie automatiquement à la racine (/llms.txt).'),
-            'fexa_connect_title' => $this->l('Connectez votre boutique en 1 clic'),
-            'fexa_connect_intro' => $this->l('Connectez votre boutique en 1 clic : cliquez sur le bouton, puis confirmez sur Fexa AI. Aucune clé à copier.'),
-            'fexa_connect_btn' => ('' !== $fexaConnectedLabel) ? $this->l('Connecter à un compte Fexa AI') : $this->l('Connecter à Fexa AI'),
-            'fexa_connect_code_help' => $this->l('Cliquez sur « Ouvrir Fexa AI pour finaliser » : le code de sécurité est transmis automatiquement, vous n\'avez rien à recopier. Lien valable 15 minutes.'),
-            'fexa_connect_finish' => $this->l('Ouvrir Fexa AI pour finaliser'),
-            'fexa_connect_code_label' => $this->l('Code de sécurité (pour vérification) :'),
-            'fexa_connect_code_warn' => $this->l('Ne collez ce code nulle part : il est déjà dans le lien.'),
+            'fexa_dashboard_btn' => $this->l('Open my dashboard'),
+            'fexa_feat_title' => $this->l('What Fexa AI optimizes for you'),
+            'fexa_f1t' => $this->l('Voice search (AEO)'),
+            'fexa_f1d' => $this->l('Speakable markup + FAQ so voice assistants can read your content aloud.'),
+            'fexa_f2t' => $this->l('Structured data'),
+            'fexa_f2d' => $this->l('Product, FAQ and breadcrumb JSON-LD injected automatically (Google rich snippets).'),
+            'fexa_f3t' => $this->l('AI-powered SEO'),
+            'fexa_f3d' => $this->l('Titles, meta descriptions, descriptions and ALT attributes rewritten and optimized.'),
+            'fexa_f4t' => $this->l('AI answer engines'),
+            'fexa_f4d' => $this->l('Content ready for ChatGPT, Google AI Overviews and AI-generated answers.'),
+            'fexa_f5t' => $this->l('/llms.txt file (new)'),
+            'fexa_f5d' => $this->l('An AI-readable map of your store, generated from your catalog and served automatically at the root (/llms.txt).'),
+            'fexa_connect_title' => $this->l('Connect your store in 1 click'),
+            'fexa_connect_intro' => $this->l('Connect your store in 1 click: click the button, then confirm on Fexa AI. No key to copy.'),
+            'fexa_connect_btn' => ('' !== $fexaConnectedLabel) ? $this->l('Connect to a Fexa AI account') : $this->l('Connect to Fexa AI'),
+            'fexa_connect_code_help' => $this->l('Click “Open Fexa AI to finish”: the security code is passed automatically, there is nothing to retype. Link valid for 15 minutes.'),
+            'fexa_connect_finish' => $this->l('Open Fexa AI to finish'),
+            'fexa_connect_code_label' => $this->l('Security code (for verification):'),
+            'fexa_connect_code_warn' => $this->l('Do not paste this code anywhere: it is already in the link.'),
             'fexa_connect_err' => (isset($fexaConnect['message']) ? (string) $fexaConnect['message'] : ''),
-            'fexa_connect_retry' => $this->l('Réessayer'),
+            'fexa_connect_retry' => $this->l('Try again'),
             'fexa_connect_code' => (isset($fexaConnect['code']) ? (string) $fexaConnect['code'] : ''),
             'fexa_connect_url' => (isset($fexaConnect['claimUrl']) ? (string) $fexaConnect['claimUrl'] : ''),
             'fexa_connect_error' => (isset($fexaConnect['error']) && $fexaConnect['error']),
-            'fexa_key_advanced_label' => $this->l('Connexion manuelle (avancé) — clé API à 64 caractères'),
-            'fexa_key_advanced_note' => $this->l('À utiliser seulement si la connexion en 1 clic ne fonctionne pas. La clé ci-dessous fait 64 caractères — ce n\'est PAS le code à 6 caractères.'),
-            'fexa_key_help' => $this->l('Copiez cette clé (64 caractères) et collez-la dans le champ « Clé API » de votre tableau de bord Fexa AI.'),
-            'fexa_copy' => $this->l('Copier la clé'),
+            'fexa_key_advanced_label' => $this->l('Manual connection (advanced) — 64-character API key'),
+            'fexa_key_advanced_note' => $this->l('Use this only if the 1-click connection does not work. The key below is 64 characters long — it is NOT the 6-character code.'),
+            'fexa_key_help' => $this->l('Copy this key (64 characters) and paste it into the “API key” field of your Fexa AI dashboard.'),
+            'fexa_copy' => $this->l('Copy key'),
             'fexa_api_key' => (string) Configuration::get('FEXA_AI_API_KEY'),
-            'fexa_schema_title' => $this->l('Données structurées (JSON-LD)'),
-            'fexa_schema_intro' => $this->l('Choisissez les schémas que Fexa injecte. Astuce : la plupart des thèmes PrestaShop émettent déjà Product et Fil d\'Ariane — les laisser désactivés évite les doublons qui peuvent nuire au SEO. FAQ est unique à Fexa, gardez-le activé.'),
-            'fexa_lbl_faq' => $this->l('FAQ (FAQPage) — recommandé, unique à Fexa'),
-            'fexa_lbl_product' => $this->l('Produit (Product) — à activer seulement si votre thème ne le fournit pas'),
-            'fexa_lbl_breadcrumb' => $this->l('Fil d\'Ariane (BreadcrumbList) — à activer seulement si votre thème ne le fournit pas'),
-            'fexa_save_lbl' => $this->l('Enregistrer'),
-            'fexa_saved_lbl' => $this->l('Réglages enregistrés.'),
+            'fexa_schema_title' => $this->l('Structured data (JSON-LD)'),
+            'fexa_schema_intro' => $this->l('Choose which schemas Fexa injects. Tip: most PrestaShop themes already output Product and Breadcrumb — leaving them off avoids duplicates that can hurt SEO. FAQ is unique to Fexa, keep it on.'),
+            'fexa_lbl_faq' => $this->l('FAQ (FAQPage) — recommended, unique to Fexa'),
+            'fexa_lbl_product' => $this->l('Product (Product) — enable only if your theme does not provide it'),
+            'fexa_lbl_breadcrumb' => $this->l('Breadcrumb (BreadcrumbList) — enable only if your theme does not provide it'),
+            'fexa_save_lbl' => $this->l('Save'),
+            'fexa_saved_lbl' => $this->l('Settings saved.'),
             'fexa_schema_saved' => $schemaSaved,
             'fexa_emit_faq' => $this->isSchemaEnabled('FAQPage'),
             'fexa_emit_product' => $this->isSchemaEnabled('Product'),
@@ -357,46 +357,46 @@ class Fexa_ai_connector extends Module
     {
         switch ($cause) {
             case 'curl_missing':
-                $message = $this->l('L\'extension PHP cURL n\'est pas activée sur votre serveur : le module ne peut pas contacter Fexa AI. Demandez à votre hébergeur d\'activer l\'extension « curl » de PHP, ou utilisez la connexion manuelle ci-dessous.');
+                $message = $this->l('The PHP cURL extension is not enabled on your server: the module cannot reach Fexa AI. Ask your host to enable the PHP “curl” extension, or use the manual connection below.');
                 break;
             case 'config':
-                $message = $this->l('Le module n\'a pas pu déterminer l\'adresse de votre boutique ou préparer sa clé API. Vérifiez l\'URL de votre boutique (Paramètres de la boutique › Trafic et SEO), puis réessayez.');
+                $message = $this->l('The module could not determine your store address or prepare its API key. Check your store URL (Shop Parameters › Traffic and SEO), then try again.');
                 break;
             case 'dns':
-                $message = $this->l('Votre serveur n\'arrive pas à trouver l\'adresse de Fexa AI (échec de la résolution DNS de fexaai.com). Demandez à votre hébergeur de vérifier la configuration DNS du serveur, puis réessayez. En attendant, la connexion manuelle ci-dessous fonctionne.');
+                $message = $this->l('Your server cannot find the Fexa AI address (DNS resolution of fexaai.com failed). Ask your host to check the server DNS configuration, then try again. In the meantime, the manual connection below works.');
                 break;
             case 'refused':
-                $message = $this->l('Votre serveur n\'a pas pu se connecter à Fexa AI (connexion refusée ou bloquée vers fexaai.com). Un pare-feu bloque probablement les connexions sortantes : demandez à votre hébergeur d\'autoriser les connexions HTTPS sortantes (port 443) vers fexaai.com, puis réessayez. En attendant, la connexion manuelle ci-dessous fonctionne.');
+                $message = $this->l('Your server could not connect to Fexa AI (connection to fexaai.com refused or blocked). A firewall is probably blocking outgoing connections: ask your host to allow outgoing HTTPS connections (port 443) to fexaai.com, then try again. In the meantime, the manual connection below works.');
                 break;
             case 'timeout':
-                $message = $this->l('Fexa AI n\'a pas répondu à temps (délai de 15 secondes dépassé). Réessayez dans quelques instants. Si cela se reproduit, un pare-feu ou un proxy filtre peut-être les connexions sortantes de votre serveur vers fexaai.com : signalez-le à votre hébergeur, ou utilisez la connexion manuelle ci-dessous.');
+                $message = $this->l('Fexa AI did not respond in time (15-second timeout exceeded). Try again in a moment. If it happens again, a firewall or proxy may be filtering the outgoing connections from your server to fexaai.com: report it to your host, or use the manual connection below.');
                 break;
             case 'ssl':
-                $message = $this->l('La connexion sécurisée (SSL) vers fexaai.com a échoué : votre serveur n\'a pas pu vérifier le certificat (certificats racines absents ou périmés, ou horloge du serveur déréglée). Demandez à votre hébergeur de mettre à jour les certificats racines du serveur (paquet ca-certificates ou réglage curl.cainfo de PHP), puis réessayez. En attendant, la connexion manuelle ci-dessous fonctionne.');
+                $message = $this->l('The secure (SSL) connection to fexaai.com failed: your server could not verify the certificate (missing or outdated root certificates, or a wrong server clock). Ask your host to update the server root certificates (ca-certificates package or the PHP curl.cainfo setting), then try again. In the meantime, the manual connection below works.');
                 break;
             case 'network':
-                $message = sprintf($this->l('La communication entre votre serveur et Fexa AI a échoué (erreur réseau cURL n° %d). Réessayez dans quelques instants ; si cela se reproduit, contactez votre hébergeur ou utilisez la connexion manuelle ci-dessous.'), $curlErrno);
+                $message = sprintf($this->l('Communication between your server and Fexa AI failed (cURL network error no. %d). Try again in a moment; if it happens again, contact your host or use the manual connection below.'), $curlErrno);
                 break;
             case 'rate_limited':
-                $message = $this->l('Trop de tentatives de connexion en peu de temps. Patientez une dizaine de minutes, puis cliquez sur « Réessayer » (ou utilisez la connexion manuelle ci-dessous).');
+                $message = $this->l('Too many connection attempts in a short time. Wait about ten minutes, then click “Try again” (or use the manual connection below).');
                 break;
             case 'unreachable_url':
-                $message = sprintf($this->l('L\'adresse de votre boutique n\'est pas accessible depuis Internet (adresse envoyée : %s). Fexa AI ne peut connecter qu\'une boutique en ligne : une boutique installée en local (localhost, adresse IP privée ou réseau interne) ne peut pas être connectée. Vérifiez l\'URL de votre boutique (Paramètres de la boutique › Trafic et SEO), puis réessayez.'), $shopUrl);
+                $message = sprintf($this->l('Your store address cannot be reached from the Internet (address sent: %s). Fexa AI can only connect an online store: a store installed locally (localhost, private IP address or internal network) cannot be connected. Check your store URL (Shop Parameters › Traffic and SEO), then try again.'), $shopUrl);
                 break;
             case 'invalid_request':
-                $message = $this->l('Fexa AI a refusé la demande de connexion (données invalides). Téléchargez la dernière version du module sur https://fexaai.com/connect, ou utilisez la connexion manuelle ci-dessous.');
+                $message = $this->l('Fexa AI rejected the connection request (invalid data). Download the latest version of the module from https://fexaai.com/connect, or use the manual connection below.');
                 break;
             case 'disabled':
-                $message = $this->l('La connexion automatique est momentanément désactivée chez Fexa AI. Utilisez la connexion manuelle ci-dessous (clé API à 64 caractères), ou réessayez plus tard.');
+                $message = $this->l('Automatic connection is temporarily disabled on Fexa AI. Use the manual connection below (64-character API key), or try again later.');
                 break;
             case 'server':
-                $message = sprintf($this->l('Fexa AI rencontre un problème temporaire (erreur serveur %d). Réessayez dans quelques minutes ; si cela persiste, utilisez la connexion manuelle ci-dessous.'), $httpStatus);
+                $message = sprintf($this->l('Fexa AI is having a temporary problem (server error %d). Try again in a few minutes; if it persists, use the manual connection below.'), $httpStatus);
                 break;
             case 'unexpected':
-                $message = sprintf($this->l('Réponse inattendue de Fexa AI (code HTTP %d). Réessayez dans quelques instants ; si cela persiste, utilisez la connexion manuelle ci-dessous.'), $httpStatus);
+                $message = sprintf($this->l('Unexpected response from Fexa AI (HTTP code %d). Try again in a moment; if it persists, use the manual connection below.'), $httpStatus);
                 break;
             default: // bad_response
-                $message = $this->l('Réponse inattendue de Fexa AI. Réessayez dans quelques instants ; si cela persiste, utilisez la connexion manuelle ci-dessous.');
+                $message = $this->l('Unexpected response from Fexa AI. Try again in a moment; if it persists, use the manual connection below.');
         }
 
         try {
@@ -433,13 +433,13 @@ class Fexa_ai_connector extends Module
             return '';
         }
         if ($elapsed < 3600) {
-            return sprintf($this->l('Boutique connectée à Fexa AI — dernier échange il y a %d min'), max(1, (int) floor($elapsed / 60)));
+            return sprintf($this->l('Store connected to Fexa AI — last exchange %d min ago'), max(1, (int) floor($elapsed / 60)));
         }
         if ($elapsed < 86400) {
-            return sprintf($this->l('Boutique connectée à Fexa AI — dernier échange il y a %d h'), (int) floor($elapsed / 3600));
+            return sprintf($this->l('Store connected to Fexa AI — last exchange %d h ago'), (int) floor($elapsed / 3600));
         }
 
-        return sprintf($this->l('Boutique connectée à Fexa AI — dernier échange il y a %d j'), (int) floor($elapsed / 86400));
+        return sprintf($this->l('Store connected to Fexa AI — last exchange %d d ago'), (int) floor($elapsed / 86400));
     }
 
     public static function getConfig(): array
